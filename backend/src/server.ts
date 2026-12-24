@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth";
 import groupRoutes from "./routes/groups";
+import { errorHandler } from "./middleware/errorHandler";
 import { pool } from "./config/db";
 
 dotenv.config();
@@ -22,6 +23,7 @@ app.get("/health", async (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/groups", groupRoutes);
+app.use(errorHandler);
 
 const port = Number(process.env.PORT || 4000);
 app.listen(port, () => {
